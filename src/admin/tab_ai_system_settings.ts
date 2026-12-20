@@ -658,6 +658,10 @@ export async function renderAdminAiSystemSettingsTab(rt: AdminTabRuntime): Promi
         <a class="small" href="/llms.txt" target="_blank" rel="noopener">llms.txt</a>
         <a class="small" href="/llms-full.txt" target="_blank" rel="noopener">llms-full.txt</a>
         <a class="small" href="/rss.xml" target="_blank" rel="noopener">rss.xml</a>
+        <a class="small" href="/ai-profile.json" target="_blank" rel="noopener">ai-profile.json</a>
+        <a class="small" href="/promo" target="_blank" rel="noopener"><b>Центр продвижения и UTM</b></a>
+        <a class="small" href="/compare" target="_blank" rel="noopener">Сравнение</a>
+        <a class="small" href="/telegram-football" target="_blank" rel="noopener">Лендинг Telegram</a>
         <a class="small" href="/api/seo/audit" target="_blank" rel="noopener">SEO-аудит (JSON)</a>
       </div>
       <div id="s_seo_ping_out" class="muted small" style="margin-top:6px"></div>

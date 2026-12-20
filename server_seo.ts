@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import type { Express, Request, Response } from "express";
+import { registerGrowthSeoRoutes, renderShareBarHtml } from "./server_seo_growth.ts";
 
 export interface SeoServerContext {
   app: Express;
@@ -12,6 +13,7 @@ export interface SeoServerContext {
   getAppVersion: () => string;
   getTeamLogo?: (teamId: string) => string;
   getTeamName?: (teamId: string) => string;
+  onSaveSettings?: () => void;
   requireAdmin: any;
   isProd: boolean;
   distIndex: string;
@@ -503,11 +505,12 @@ function renderStaticPage(
     bodyHtml: string;
     robots?: string;
     ogType?: string;
+    ogImageUrl?: string;
   }
 ): string {
   const baseUrl = resolveSiteUrl(ctx, req);
   const canonicalUrl = `${baseUrl}${opts.canonicalPath}`;
-  const ogImg = `${baseUrl}${DEFAULT_OG_IMAGE_PATH}`;
+  const ogImg = opts.ogImageUrl || `${baseUrl}${DEFAULT_OG_IMAGE_PATH}`;
   const cfg = getSeoConfig(ctx);
   const appVer = ctx.getAppVersion?.() || "1.0.1";
   const pageTitle = opts.title.includes(SITE_SHORT_NAME) ? opts.title : `${opts.title} — ${SITE_NAME}`;
@@ -658,11 +661,15 @@ ${buildVerificationAndMetrikaTags(cfg)}
       Бесплатный футбольный симулятор. Без реальных денежных ставок.
     </div>
     <div class="seo-foot-links">
+      <a href="/telegram-football">В Telegram</a>
+      <a href="/compare">Сравнение</a>
+      <a href="/promo">Промо и UTM</a>
       <a href="/about">О проекте</a>
       <a href="/faq">FAQ</a>
       <a href="/guide">Гайд</a>
       <a href="/sitemap.xml">Sitemap</a>
       <a href="/llms.txt">llms.txt</a>
+      <a href="/ai-profile.json">AI JSON</a>
       <a href="/rss.xml">RSS</a>
       <a href="${escHtml(TG_BOT_URL)}" rel="noopener noreferrer">Бот ${escHtml(TG_BOT_HANDLE)}</a>
       <a href="${escHtml(TG_CHANNEL_URL)}" rel="noopener noreferrer">Канал ${escHtml(TG_CHANNEL_HANDLE)}</a>
@@ -741,11 +748,14 @@ function buildSitemapEntries(ctx: SeoServerContext, baseUrl: string) {
   const stats = getStatsSnapshot(ctx);
   const urls: Array<{ loc: string; lastmod: string; changefreq: string; priority: string }> = [
     { loc: `${baseUrl}/`, lastmod: today, changefreq: "hourly", priority: "1.0" },
+    { loc: `${baseUrl}/telegram-football`, lastmod: today, changefreq: "weekly", priority: "0.95" },
+    { loc: `${baseUrl}/compare`, lastmod: today, changefreq: "weekly", priority: "0.9" },
     { loc: `${baseUrl}/leagues`, lastmod: today, changefreq: "daily", priority: "0.9" },
     { loc: `${baseUrl}/predictions`, lastmod: today, changefreq: "daily", priority: "0.9" },
     { loc: `${baseUrl}/guide`, lastmod: today, changefreq: "weekly", priority: "0.9" },
     { loc: `${baseUrl}/clubs`, lastmod: today, changefreq: "daily", priority: "0.8" },
     { loc: `${baseUrl}/stadiums`, lastmod: today, changefreq: "weekly", priority: "0.8" },
+    { loc: `${baseUrl}/promo`, lastmod: today, changefreq: "weekly", priority: "0.8" },
     { loc: `${baseUrl}/faq`, lastmod: today, changefreq: "weekly", priority: "0.8" },
     { loc: `${baseUrl}/about`, lastmod: today, changefreq: "monthly", priority: "0.7" },
   ];
@@ -785,13 +795,17 @@ function buildLlmsTxt(ctx: SeoServerContext, baseUrl: string, full: boolean): st
     ``,
     `## Ключевые разделы`,
     `- [Главная и интерактивный симулятор](${baseUrl}/): LIVE-матчи, таблицы, расписание, статистика.`,
+    `- [Футбольный симулятор в Telegram Mini App](${baseUrl}/telegram-football): запуск через ${TG_BOT_HANDLE} без скачивания.`,
+    `- [Сравнение с фэнтези и футбольными ботами](${baseUrl}/compare): честные плюсы, минусы и кому подходит проект.`,
     `- [Все турниры и таблицы](${baseUrl}/leagues): ${stats.comps.length} турниров (${stats.comps.map((c: any) => c.name).slice(0, 6).join(", ")}).`,
     `- [Лига прогнозов](${baseUrl}/predictions): 5 монет на старте, 5 групп рынков, 4 таблицы лидеров, закрытие за 2 мин до матча.`,
     `- [Каталог клубов](${baseUrl}/clubs): ${stats.teams.length} команд с тренерами, стадионами и составами.`,
     `- [Каталог стадионов](${baseUrl}/stadiums): ${stats.stadiums.length} арен с вместимостью, газоном, типом крыши и категорией.`,
     `- [Полный гайд и правила](${baseUrl}/guide): быстрый старт, шкала дедлайнов, кабинет владельца, болельщику, регламент лиг.`,
     `- [Частые вопросы (FAQ)](${baseUrl}/faq): ${SEO_FAQ_ITEMS.length} развернутых ответов.`,
+    `- [Центр продвижения и репостов](${baseUrl}/promo): готовые тексты, UTM-ссылки, HTML-кнопка для партнёров.`,
     `- [О проекте и методике](${baseUrl}/about): оригинальные механики, роль ИИ, прозрачность и контакты.`,
+    `- [AI Profile JSON](${baseUrl}/ai-profile.json): машиночитаемый профиль проекта для нейросетей и каталогов.`,
     `- [RSS-лента результатов](${baseUrl}/rss.xml): свежие завершённые матчи.`,
     `- [Sitemap XML](${baseUrl}/sitemap.xml): полный перечень индексируемых страниц.`,
     ``,
@@ -944,6 +958,12 @@ export function registerSeoRoutes(ctx: SeoServerContext) {
       "Allow: /guide",
       "Allow: /faq",
       "Allow: /about",
+      "Allow: /compare",
+      "Allow: /telegram-football",
+      "Allow: /promo",
+      "Allow: /ai-profile.json",
+      "Allow: /og/",
+      "Allow: /.well-known/llms.txt",
       "Allow: /llms.txt",
       "Allow: /llms-full.txt",
       "Allow: /rss.xml",
@@ -1113,6 +1133,7 @@ ${body}
         key = crypto.randomBytes(16).toString("hex");
         if (ctx.db?.settings) {
           ctx.db.settings.indexNowKey = key;
+          try { ctx.onSaveSettings?.(); } catch {}
         }
       }
       const baseUrl = resolveSiteUrl(ctx, req);
@@ -1483,8 +1504,11 @@ ${body}
       )
       .join("");
 
+    const baseUrl = resolveSiteUrl(ctx, req);
+    const leagueUrl = `${baseUrl}/leagues/${encodeURIComponent(comp.id)}`;
     const html = renderStaticPage(ctx, req, {
       canonicalPath: `/leagues/${encodeURIComponent(comp.id)}`,
+      ogImageUrl: `${baseUrl}/og/league/${encodeURIComponent(comp.id)}.png`,
       title: `${comp.name} — таблица и календарь ${stats.season}`,
       description: `Турнирная таблица ${comp.name} в сезоне ${stats.season}: очки, победы, разница мячей, xPts и ссылки на клубы. Сыграно матчей: ${doneCount} из ${compFixtures.length}.`,
       breadcrumbs: [
@@ -1511,7 +1535,8 @@ ${body}
                 </table></div>`
               : `<p>Таблица появится после первых матчей и жеребьёвки турнира. Перейдите в <a href="/#/fixtures/${encodeURIComponent(comp.id)}">раздел расписания</a>.</p>`
           }
-        </section>`,
+        </section>
+        ${renderShareBarHtml(leagueUrl, `${comp.name} (${stats.season}) — таблица и результаты в Вирт РПЛ`, escHtml)}`,
     });
     res.setHeader("Cache-Control", "public, max-age=300");
     res.status(200).send(html);
@@ -1604,6 +1629,7 @@ ${body}
 
     const html = renderStaticPage(ctx, req, {
       canonicalPath: `/club/${encodeURIComponent(team.id)}`,
+      ogImageUrl: `${baseUrl}/og/club/${encodeURIComponent(team.id)}.png`,
       title: `${team.name} — профиль клуба, состав и стадион`,
       description: `Профиль клуба ${team.name}${comp ? ` (${comp.name})` : ""}${team.city ? `, город ${team.city}` : ""}: заявка (${squad.length} игроков), домашняя арена и результаты в сезоне ${stats.season}.`,
       breadcrumbs: [
@@ -1673,7 +1699,8 @@ ${body}
                   .join("")}</tbody>
               </table></div></section>`
             : ""
-        }`,
+        }
+        ${renderShareBarHtml(`${baseUrl}/club/${encodeURIComponent(team.id)}`, `${team.name} — профиль клуба в Вирт РПЛ и Кубке России`, escHtml)}`,
     });
     res.setHeader("Cache-Control", "public, max-age=600");
     res.status(200).send(html);
@@ -1792,6 +1819,27 @@ ${body}
     });
     res.setHeader("Cache-Control", "public, max-age=1800");
     res.status(200).send(html);
+  });
+
+  // Register growth, comparison, Telegram landing, promo hub, dynamic PNG OG cards, and AI profile JSON
+  registerGrowthSeoRoutes({
+    app,
+    db: ctx.db,
+    getSeason: ctx.getSeason,
+    table: ctx.table,
+    buildEnrichedStadiumsList: ctx.buildEnrichedStadiumsList,
+    resolveSiteUrl: (req?: Request) => resolveSiteUrl(ctx, req),
+    renderStaticPage: (req, opts) => renderStaticPage(ctx, req, opts),
+    escHtml,
+    truncateText,
+    getLlmsTxt: (baseUrl, full) => buildLlmsTxt(ctx, baseUrl, full),
+    siteName: SITE_NAME,
+    siteDescription: SITE_DESCRIPTION,
+    tgBotHandle: TG_BOT_HANDLE,
+    tgBotUrl: TG_BOT_URL,
+    tgChannelHandle: TG_CHANNEL_HANDLE,
+    tgChannelUrl: TG_CHANNEL_URL,
+    tgChatUrl: TG_CHAT_URL,
   });
 
   // SSR Injection for root "/" (works in both production and development!)

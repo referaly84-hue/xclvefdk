@@ -1906,6 +1906,7 @@ async function startServer(opts?: { startWorkers?: boolean }) {
     getAppVersion: () => getAppVersion(),
     getTeamLogo: (id: string) => __srvCtx.teamLogo(id),
     getTeamName: (id: string) => __srvCtx.tn(id),
+    onSaveSettings: () => __srvCtx.saveNow?.(),
     requireAdmin: __srvCtx.admin,
     isProd,
     distIndex,
