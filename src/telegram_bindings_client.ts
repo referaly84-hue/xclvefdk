@@ -306,7 +306,7 @@ export function mountTelegramBindingsWidget(opts: MountTelegramBindingsOptions) 
                     </label>
                     <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;margin:0" title="${st!.hasWebAppUrl ? `Кнопка откроет ${esc(st!.webAppUrl)}` : "Задайте HTTPS-адрес сайта в Настройках, чтобы кнопка открывала приложение"}">
                       <input type="checkbox" data-cmd-field="attachWebAppButton" data-cmd-idx="${idx}" ${c.attachWebAppButton ? "checked" : ""} style="width:auto;margin:0">
-                      Кнопка «Открыть Вирт РПЛ»
+                      Кнопка «Открыть VRPL»
                     </label>
                     <button type="button" class="btn alt sm" data-tgb-cmd-del="${idx}" style="padding:3px 8px;font-size:11.5px;color:#b91c1c;border-color:#fca5a5">
                       Удалить

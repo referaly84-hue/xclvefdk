@@ -1892,7 +1892,7 @@ __srvCtx.app.post("/api/admin/telegram/link-club", __srvCtx.admin, (req, res) =>
   res.json({ ok: 1, recipients: buildTelegramRecipientsList() });
 });
 const BOT_START_WELCOME_TEXT =
-  "Добро пожаловать в приложение — Вирт РПЛ.\n\n" +
+  "Добро пожаловать в приложение — VRPL.\n\n" +
   "Хотите ощутить себя в роли спортивного директора любимого клуба? Тогда вам к нам.\n" +
   "Присоединяйтесь к нам в чат: https://t.me/vrplkw\n\n" +
   "Чтобы выбрать команду: напишите админу — @Maks_A77 или в чат.";
@@ -2155,7 +2155,7 @@ function buildBotCommandReply(
   let replyMarkup: any = undefined;
   if (cmdCfg.attachWebAppButton && siteUrl) {
     replyMarkup = {
-      inline_keyboard: [[{ text: "⚽ Открыть Вирт РПЛ", web_app: { url: siteUrl } }]]
+      inline_keyboard: [[{ text: "⚽ Открыть VRPL", web_app: { url: siteUrl } }]]
     };
   }
 
@@ -2620,7 +2620,7 @@ function detectExternalServiceFromUrl(rawUrl: string) {
   if (pathname.endsWith("/api/telegram/bot-webhook") && hostname && ownHosts.has(hostname)) {
     return {
       id: "self",
-      name: "Этот сервер (Вирт РПЛ)",
+      name: "Этот сервер (VRPL)",
       category: "self" as const,
       hostname,
       hint: "Webhook привязан к текущему серверу приложения."
@@ -2871,7 +2871,7 @@ async function inspectTelegramBotBindings(token: string, opts: { source: string;
       type: "self_polling",
       severity: "ok",
       title: opts.isActiveServerToken ? "Работает только ваш сервер (Polling)" : "Свободен (сторонних обработчиков не найдено)",
-      serviceName: opts.isActiveServerToken ? "Вирт РПЛ" : "Нет активного webhook/polling",
+      serviceName: opts.isActiveServerToken ? "VRPL" : "Нет активного webhook/polling",
       target: opts.isActiveServerToken ? "Встроенный обработчик /start" : "Прямой режим",
       detail: opts.isActiveServerToken
         ? "Сторонние вебхуки и конфликтующие обработчики отсутствуют — на /start отвечает только ваше приложение."

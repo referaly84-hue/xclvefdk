@@ -75,7 +75,7 @@ function splitTitleLines(text: string, maxChars: number): string[] {
   if (lines.length === 2 && words.join(" ").length > lines.join(" ").length) {
     lines[1] = lines[1].slice(0, Math.max(0, maxChars - 1)).trimEnd() + "…";
   }
-  return lines.length ? lines : ["Вирт РПЛ"];
+  return lines.length ? lines : ["VRPL"];
 }
 
 function getFontFiles(): string[] {
@@ -230,7 +230,7 @@ export function registerGrowthSeoRoutes(h: GrowthRouteHelpers) {
     res.json({
       schemaVersion: "1.0",
       name: h.siteName,
-      shortName: "Вирт РПЛ",
+      shortName: "VRPL",
       domain: host || undefined,
       url: baseUrl,
       language: "ru-RU",
@@ -381,9 +381,9 @@ export function registerGrowthSeoRoutes(h: GrowthRouteHelpers) {
 
     const html = renderStaticPage(req, {
       canonicalPath: "/compare",
-      title: "Сравнение: Вирт РПЛ vs фэнтези-футбол и футбольные боты",
+      title: "Сравнение: VRPL vs фэнтези-футбол и футбольные боты",
       description:
-        "Честное сравнение футбольных форматов: чем симулятор Вирт РПЛ и Кубок России отличается от классического фэнтези, текстовых ботов и офлайн-менеджеров. Плюсы и минусы.",
+        "Честное сравнение футбольных форматов: чем симулятор VRPL отличается от классического фэнтези, текстовых ботов и офлайн-менеджеров. Плюсы и минусы.",
       breadcrumbs: [
         { name: "Главная", path: "/" },
         { name: "Сравнение форматов", path: "/compare" },
@@ -391,7 +391,7 @@ export function registerGrowthSeoRoutes(h: GrowthRouteHelpers) {
       extraJsonLd: [
         {
           "@type": "Article",
-          headline: "Вирт РПЛ против фэнтези-футбола, текстовых ботов и офлайн-менеджеров",
+          headline: "VRPL против фэнтези-футбола, текстовых ботов и офлайн-менеджеров",
           description: "Подробное сравнение бесплатных футбольных симуляторов и игр для болельщиков российского футбола.",
           inLanguage: "ru-RU",
           author: { "@type": "Organization", name: h.siteName, url: baseUrl },
@@ -402,7 +402,7 @@ export function registerGrowthSeoRoutes(h: GrowthRouteHelpers) {
       bodyHtml: `
         <section class="seo-hero">
           <h1>Какой футбольный симулятор выбрать: честное сравнение</h1>
-          <p>Сравнили «Вирт РПЛ и Кубок России» (сезон ${escHtml(season)}, ${comps.length} турниров, ${teams.length} клубов) с популярными альтернативами — чтобы вы сразу понимали плюсы и ограничения каждого формата.</p>
+          <p>Сравнили VRPL (сезон ${escHtml(season)}, ${comps.length} турниров, ${teams.length} клубов) с популярными альтернативами — чтобы вы сразу понимали плюсы и ограничения каждого формата.</p>
           <div class="seo-hero-actions">
             <a class="btn btn-gold" href="/#/">Попробовать бесплатно</a>
             <a class="btn btn-dark-alt" href="${escHtml(h.tgBotUrl)}" rel="noopener noreferrer">Открыть в Telegram</a>
@@ -416,7 +416,7 @@ export function registerGrowthSeoRoutes(h: GrowthRouteHelpers) {
               <thead>
                 <tr>
                   <th>Критерий</th>
-                  <th>Вирт РПЛ и Кубок России</th>
+                  <th>VRPL</th>
                   <th>Фэнтези-лига</th>
                   <th>Простой бот-прогнозист</th>
                   <th>Офлайн-менеджер</th>
@@ -438,7 +438,7 @@ export function registerGrowthSeoRoutes(h: GrowthRouteHelpers) {
           <h2>Честно о плюсах и минусах</h2>
           <div class="grid2">
             <div>
-              <h3>Когда лучше выбрать Вирт РПЛ</h3>
+              <h3>Когда лучше выбрать VRPL</h3>
               <ul>
                 <li>Хочется следить за российским футболом вместе с живым сообществом прямо в Telegram.</li>
                 <li>Интересны сразу два сценария: быстрые прогнозы на тур без кода или глубокое управление клубом.</li>
@@ -456,7 +456,7 @@ export function registerGrowthSeoRoutes(h: GrowthRouteHelpers) {
           </div>
         </section>
 
-        ${renderShareBarHtml(canonicalUrl, "Сравнение футбольных симуляторов: Вирт РПЛ против фэнтези и ботов", escHtml)}`,
+        ${renderShareBarHtml(canonicalUrl, "Сравнение футбольных симуляторов: VRPL против фэнтези и ботов", escHtml)}`,
     });
     res.setHeader("Cache-Control", "public, max-age=1800");
     res.status(200).send(html);
@@ -552,17 +552,17 @@ export function registerGrowthSeoRoutes(h: GrowthRouteHelpers) {
       {
         id: "friend_invite",
         label: "Приглашение другу / вызов на прогноз",
-        text: `Залетай в «Вирт РПЛ и Кубок России» — это бесплатный футбольный симулятор прямо в Telegram (${h.tgBotHandle}). Дают 5 монет на старте, давай поспорим на прогнозы на ближайший тур и посмотрим LIVE-эфир! Ссылка: ${baseUrl}/predictions?utm_source=friends&utm_medium=invite`,
+        text: `Залетай в VRPL — это бесплатный футбольный симулятор прямо в Telegram (${h.tgBotHandle}). Дают 5 монет на старте, давай поспорим на прогнозы на ближайший тур и посмотрим LIVE-эфир! Ссылка: ${baseUrl}/predictions?utm_source=friends&utm_medium=invite`,
       },
       {
         id: "vk_dzen",
         label: "ВКонтакте / Яндекс Дзен (развёрнутый пост)",
-        text: `Вирт РПЛ и Кубок России — интерактивный симулятор российского футбола (сезон ${season}).\n\nПочему его стоит попробовать:\n1. Работает сразу в браузере и Telegram Mini App — ничего не нужно устанавливать.\n2. Можно играть бесплатно без кода как зритель и прогнозист (5 групп рынков, 4 таблицы лидеров, вопросы лучшему игроку матча).\n3. Можно взять клуб под управление: состав и тактика, лимит 12+7 (граждане ЕАЭС не считаются легионерами), смета выезда из 10 блоков, трансферы и VLF Банк.\n4. Честный формат без реальных ставок и депозитов.\n\nПопробовать: ${baseUrl}/?utm_source=vk&utm_medium=post&utm_campaign=promo\nСравнение с фэнтези: ${baseUrl}/compare`,
+        text: `VRPL — интерактивный симулятор российского футбола (сезон ${season}).\n\nПочему его стоит попробовать:\n1. Работает сразу в браузере и Telegram Mini App — ничего не нужно устанавливать.\n2. Можно играть бесплатно без кода как зритель и прогнозист (5 групп рынков, 4 таблицы лидеров, вопросы лучшему игроку матча).\n3. Можно взять клуб под управление: состав и тактика, лимит 12+7 (граждане ЕАЭС не считаются легионерами), смета выезда из 10 блоков, трансферы и VLF Банк.\n4. Честный формат без реальных ставок и депозитов.\n\nПопробовать: ${baseUrl}/?utm_source=vk&utm_medium=post&utm_campaign=promo\nСравнение с фэнтези: ${baseUrl}/compare`,
       },
       {
         id: "vc_forum",
         label: "Форумы / Sports.ru / комментарии / Product Radar",
-        text: `Сделали бесплатный онлайн-симулятор «Вирт РПЛ и Кубок России» (работает в браузере и как Telegram Mini App ${h.tgBotHandle}): ${teams.length} клубов, ${stadiums.length} стадионов, поминутный LIVE с xG и разборами «Матч ТВ», прогнозы на тур и глубокий менеджмент (выездная логистика из 10 блоков, лимит 12+7). Ставок на реальные деньги нет. Подробнее и сравнение с фэнтези: ${baseUrl}/compare?utm_source=community&utm_medium=referral`,
+        text: `Сделали бесплатный онлайн-симулятор VRPL (работает в браузере и как Telegram Mini App ${h.tgBotHandle}): ${teams.length} клубов, ${stadiums.length} стадионов, поминутный LIVE с xG и разборами «Матч ТВ», прогнозы на тур и глубокий менеджмент (выездная логистика из 10 блоков, лимит 12+7). Ставок на реальные деньги нет. Подробнее и сравнение с фэнтези: ${baseUrl}/compare?utm_source=community&utm_medium=referral`,
       },
       {
         id: "shorts_desc",
@@ -571,7 +571,7 @@ export function registerGrowthSeoRoutes(h: GrowthRouteHelpers) {
       },
     ];
 
-    const widgetSnippet = `<a href="${baseUrl}/?utm_source=partner_site&amp;utm_medium=badge" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:#0d2f21;color:#fff;border:2px solid #f0c419;border-radius:10px;font:700 14px system-ui,sans-serif;text-decoration:none">⚽ Играть в Вирт РПЛ и Кубок России</a>`;
+    const widgetSnippet = `<a href="${baseUrl}/?utm_source=partner_site&amp;utm_medium=badge" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:#0d2f21;color:#fff;border:2px solid #f0c419;border-radius:10px;font:700 14px system-ui,sans-serif;text-decoration:none">⚽ Играть в VRPL</a>`;
 
     const platforms = [
       { name: "Яндекс Бизнес / Вебмастер", desc: "Подтвердите домен, загрузите sitemap.xml, добавьте логотип и описание. Влияет на выдачу Яндекса и Алису AI." },
@@ -585,7 +585,7 @@ export function registerGrowthSeoRoutes(h: GrowthRouteHelpers) {
       canonicalPath: "/promo",
       title: "Центр продвижения, постов и UTM-ссылок",
       description:
-        "Готовые тексты для рекомендаций Вирт РПЛ и Кубка России в Telegram, VK, Дзен и на форумах, генератор UTM-ссылок для Яндекс Метрики, виджет для партнёров и чек-лист площадок.",
+        "Готовые тексты для рекомендаций VRPL в Telegram, VK, Дзен и на форумах, генератор UTM-ссылок для Яндекс Метрики, виджет для партнёров и чек-лист площадок.",
       breadcrumbs: [
         { name: "Главная", path: "/" },
         { name: "Центр продвижения", path: "/promo" },

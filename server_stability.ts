@@ -1543,7 +1543,7 @@ export function createStabilityController(ctx: StabilityContext) {
         return ctx.fail(res, "Не указан ни один Telegram ID администратора для уведомлений об ошибках");
       }
       const msg = [
-        `🛡️ <b>Вирт РПЛ · Тест мониторинга стабильности</b>`,
+        `🛡️ <b>VRPL · Тест мониторинга стабильности</b>`,
         `Уведомления о зависаниях входа, ошибках на фронте/бэке и сбоях генерации матчей работают исправно.`,
         `Версия: <code>${ctx.esc(ctx.getAppVersion())}</code> · БД: <b>${ctx.getPgActive() ? "PostgreSQL" : "локальное хранилище"}</b>`,
       ].join("\n");

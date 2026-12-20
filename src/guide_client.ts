@@ -271,10 +271,10 @@ function renderHomeWelcomeBanner(host: HTMLElement, helpers: GuideHelpers) {
     <section class="guide-welcome-banner" aria-label="Знакомство с симулятором">
       <div class="g-welcome-grid">
         <div class="g-welcome-media">
-          <img src="${IMG_HERO}" alt="Арена Вирт РПЛ" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+          <img src="${IMG_HERO}" alt="Арена VRPL" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
           <div class="g-welcome-media-scrim">
             <div class="guide-kicker-line">Полный гид · ${e(ctx.roleText)}</div>
-            <h2 class="guide-welcome-title">Впервые в Вирт РПЛ и Кубке России?</h2>
+            <h2 class="guide-welcome-title">Впервые в VRPL?</h2>
             <p class="guide-welcome-desc">
               ${isClub
                 ? 'Ваш клуб подключён! Наглядный разбор всех инструментов владельца: шкала дедлайнов (60 мин смета выезда и 10 мин состав/премиальные), схема 12+7, все 17 вкладок «Моего клуба» и VLF Банк.'
@@ -390,14 +390,14 @@ function renderSectionStart(helpers: GuideHelpers, checks: Record<string, boolea
       <div class="panel">
         <div class="guide-section-head">
           <div>
-            <h2>Глава 1 · Два способа играть в Вирт РПЛ</h2>
+            <h2>Глава 1 · Два способа играть в VRPL</h2>
             <p class="muted small" style="margin:4px 0 0">Выберите свою роль — код клуба для старта не обязателен. Открыты сразу два полноценных сценария игры.</p>
           </div>
         </div>
 
         <div class="g-visual-split-cards">
           <article class="g-illus-card ${!isClub ? 'is-highlighted' : ''}">
-            ${figureCardHtml(IMG_FAN, 'Зритель и прогнозист в Вирт РПЛ', 'Открыли бота — профиль Telegram сразу готов к прогнозам, интервью и эфирам', '🎯')}
+            ${figureCardHtml(IMG_FAN, 'Зритель и прогнозист в VRPL', 'Открыли бота — профиль Telegram сразу готов к прогнозам, интервью и эфирам', '🎯')}
             <div class="g-illus-card-body">
               <div class="guide-role-meta">Без кода · Старт за 5 секунд</div>
               <h3>👤 Зритель и прогнозист</h3>
@@ -1444,7 +1444,7 @@ function renderGuidePage(app: HTMLElement, helpers: GuideHelpers, rawSection?: s
         <section class="g-hero-split">
           <div class="g-hero-copy">
             <div class="guide-hero-meta">
-              <span>Вирт РПЛ и Кубок России</span>
+              <span>VRPL</span>
               <span aria-hidden="true">·</span>
               <span>Сезон ${e(seasonName)}</span>
               <span aria-hidden="true">·</span>
@@ -1460,7 +1460,7 @@ function renderGuidePage(app: HTMLElement, helpers: GuideHelpers, rawSection?: s
             </div>
           </div>
           <div class="g-hero-art">
-            <img src="${IMG_HERO}" alt="Стадион Вирт РПЛ" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+            <img src="${IMG_HERO}" alt="Стадион VRPL" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
           </div>
         </section>
 

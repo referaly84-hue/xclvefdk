@@ -880,7 +880,7 @@ export function createChannelsController(ctx: ChannelsServerContext) {
       <text x="48" y="106" fill="#ffffff" font-family="'Noto Sans Display','Noto Sans',sans-serif" font-weight="900" font-size="34">${svgEsc(truncText(title, 42))}</text>
       <text x="1152" y="104" text-anchor="end" fill="#94a3b8" font-family="'Noto Sans',sans-serif" font-weight="600" font-size="18">${svgEsc(subtitle)} · ВРЕМЯ МСК</text>
       ${rows.length ? rowMarkup : `<text x="600" y="${headerH + 55}" text-anchor="middle" fill="#94a3b8" font-family="'Noto Sans',sans-serif" font-size="22">На выбранную дату матчей не запланировано</text>`}
-      <text x="48" y="${height - 28}" fill="#64748b" font-family="'Noto Sans',sans-serif" font-weight="600" font-size="15">Матчей в карточке: ${items.length} · Вирт РПЛ Бродкаст</text>
+      <text x="48" y="${height - 28}" fill="#64748b" font-family="'Noto Sans',sans-serif" font-weight="600" font-size="15">Матчей в карточке: ${items.length} · VRPL Бродкаст</text>
       <text x="1152" y="${height - 28}" text-anchor="end" fill="#94a3b8" font-family="'Noto Sans Display','Noto Sans',sans-serif" font-weight="700" font-size="15">ОФИЦИАЛЬНОЕ РАСПИСАНИЕ</text>
     </svg>`;
 

@@ -22,9 +22,9 @@ export interface SeoServerContext {
   distDir: string;
 }
 
-const SITE_NAME = "Вирт РПЛ и Кубок России";
-const SITE_SHORT_NAME = "Вирт РПЛ";
-const SITE_TITLE = "Вирт РПЛ и Кубок России — футбольный симулятор и лига прогнозов";
+const SITE_NAME = "VRPL";
+const SITE_SHORT_NAME = "VRPL";
+const SITE_TITLE = "VRPL — футбольный симулятор РПЛ и Кубка России";
 const SITE_DESCRIPTION =
   "Интерактивный симулятор российского футбола в Telegram и браузере: РПЛ, Первая лига, Кубок России, LIVE-эфиры, прогнозы на тур, управление клубом и сборная России.";
 const DEFAULT_OG_IMAGE_PATH = "/og-cover.webp";
@@ -45,8 +45,8 @@ export const SEO_FAQ_ITEMS: SeoFaqItem[] = [
   {
     id: "what-is-virt-rpl",
     category: "Общие вопросы",
-    q: "Что такое Вирт РПЛ и Кубок России?",
-    a: "Вирт РПЛ и Кубок России — бесплатный интерактивный футбольный симулятор и Telegram Mini App. Внутри работают виртуальные турниры (РПЛ, Первая лига, Вторая лига, Кубок России, Суперкубок, Медиалига и сборная России), поминутные LIVE-трансляции с xG, ИИ-комментаторы, шоу «Матч ТВ», Лига прогнозов на монеты и глубокий режим владельца клуба.",
+    q: "Что такое VRPL?",
+    a: "VRPL — бесплатный интерактивный футбольный симулятор и Telegram Mini App. Внутри работают виртуальные турниры (РПЛ, Первая лига, Вторая лига, Кубок России, Суперкубок, Медиалига и сборная России), поминутные LIVE-трансляции с xG, ИИ-комментаторы, шоу «Матч ТВ», Лига прогнозов на монеты и глубокий режим владельца клуба.",
   },
   {
     id: "get-code",
@@ -76,7 +76,7 @@ export const SEO_FAQ_ITEMS: SeoFaqItem[] = [
     id: "not-gambling",
     category: "Общие вопросы",
     q: "Это букмекерская контора или ставки на реальные деньги?",
-    a: "Нет. Вирт РПЛ и Кубок России — исключительно развлекательный спортивный симулятор. В игре нет депозитов, вывода средств или ставок на реальные деньги — все монеты и клубные бюджеты существуют только внутри виртуальной лиги.",
+    a: "Нет. VRPL — исключительно развлекательный спортивный симулятор. В игре нет депозитов, вывода средств или ставок на реальные деньги — все монеты и клубные бюджеты существуют только внутри виртуальной лиги.",
   },
   {
     id: "lineup-lock",
@@ -119,7 +119,7 @@ export const SEO_FAQ_ITEMS: SeoFaqItem[] = [
 const GUIDE_SECTIONS: Record<string, { title: string; lead: string; points: string[] }> = {
   start: {
     title: "Быстрый старт: две роли в симуляторе",
-    lead: "В Вирт РПЛ и Кубке России можно участвовать как зритель и прогнозист без кода или как владелец клуба по персональному коду.",
+    lead: "В VRPL и Кубке России можно участвовать как зритель и прогнозист без кода или как владелец клуба по персональному коду.",
     points: [
       "Откройте Telegram Mini App через бота @RPLVIRT_bot — профиль, имя и аватар подтягиваются автоматически без отдельной регистрации.",
       "Переключайте режимы времени «ИГРА» (календарь внутри сезона) и «РЕАЛ» (точное время старта LIVE-трансляций по Москве).",
@@ -332,7 +332,7 @@ function buildHomeJsonLd(ctx: SeoServerContext, baseUrl: string) {
         "@type": "Organization",
         "@id": `${baseUrl}/#organization`,
         name: SITE_NAME,
-        alternateName: [SITE_SHORT_NAME, "VRPL", "Виртуальная РПЛ"],
+        alternateName: ["VRPL Онлайн", "VRPL", "Виртуальная РПЛ"],
         url: baseUrl,
         logo: {
           "@type": "ImageObject",
@@ -432,7 +432,7 @@ function buildHomeCrawlableMainHtml(ctx: SeoServerContext, baseUrl: string): str
   return `
   <div class="seo-ssr-shell" data-ssr-placeholder="true">
     <section class="panel">
-      <h1>Вирт РПЛ и Кубок России — интерактивный футбольный симулятор</h1>
+      <h1>VRPL — футбольный симулятор РПЛ и Кубка России</h1>
       <p>
         Онлайн-симулятор российского футбола в браузере и Telegram Mini App (${escHtml(TG_BOT_HANDLE)}).
         В сезоне <b>${escHtml(stats.season)}</b>: турниры РПЛ, Первой лиги, Второй лиги, Кубка России, Суперкубка, Медиалиги и сборной России —
@@ -1263,7 +1263,7 @@ ${body}
       canonicalPath: "/faq",
       title: "Частые вопросы (FAQ)",
       description:
-        "Ответы на главные вопросы о Вирт РПЛ и Кубке России: вход без кода и по коду клуба, время ИГРА и РЕАЛ, лимит 12+7, прогнозы, выездная логистика и кэш Telegram.",
+        "Ответы на главные вопросы о VRPL: вход без кода и по коду клуба, время ИГРА и РЕАЛ, лимит 12+7, прогнозы, выездная логистика и кэш Telegram.",
       breadcrumbs: [
         { name: "Главная", path: "/" },
         { name: "FAQ", path: "/faq" },
@@ -1280,7 +1280,7 @@ ${body}
       ],
       bodyHtml: `
         <section class="seo-hero">
-          <h1>Частые вопросы о Вирт РПЛ и Кубке России</h1>
+          <h1>Частые вопросы о VRPL</h1>
           <p>Конкретные ответы про участие в лиге прогнозов, управление клубом, дедлайны, регламент 12+7 и работу в Telegram Mini App.</p>
           <div class="seo-hero-actions">
             <a class="btn btn-gold" href="/#/guide/faq">Открыть в приложении</a>
@@ -1310,14 +1310,14 @@ ${body}
       canonicalPath: "/about",
       title: "О проекте, методике и контактах",
       description:
-        "Как устроен симулятор Вирт РПЛ и Кубок России: оригинальные игровые механики, как работают ИИ-трансляции, прозрачность правил и официальные контакты в Telegram.",
+        "Как устроен симулятор VRPL: оригинальные игровые механики, как работают ИИ-трансляции, прозрачность правил и официальные контакты в Telegram.",
       breadcrumbs: [
         { name: "Главная", path: "/" },
         { name: "О проекте", path: "/about" },
       ],
       bodyHtml: `
         <section class="seo-hero">
-          <h1>О проекте «Вирт РПЛ и Кубок России»</h1>
+          <h1>О проекте VRPL</h1>
           <p>Независимый интерактивный футбольный симулятор и сообщество любителей российского футбола. Версия платформы: ${escHtml(appVer)}, текущий сезон: ${escHtml(stats.season)}.</p>
           <div class="seo-hero-actions">
             <a class="btn btn-gold" href="/#/">Перейти в симулятор</a>
@@ -1371,7 +1371,7 @@ ${body}
       canonicalPath: "/predictions",
       title: "Лига прогнозов на тур",
       description:
-        "Бесплатная лига прогнозов на матчи Вирт РПЛ и Кубка России: 5 игровых монет на старте, 5 групп рынков, 4 таблицы лидеров и призы лучшим по итогам сезона.",
+        "Бесплатная лига прогнозов на матчи VRPL: 5 игровых монет на старте, 5 групп рынков, 4 таблицы лидеров и призы лучшим по итогам сезона.",
       breadcrumbs: [
         { name: "Главная", path: "/" },
         { name: "Лига прогнозов", path: "/predictions" },
@@ -1429,7 +1429,7 @@ ${body}
     const html = renderStaticPage(ctx, req, {
       canonicalPath: "/leagues",
       title: `Турниры и таблицы — сезон ${stats.season}`,
-      description: `Полный список турниров симулятора Вирт РПЛ в сезоне ${stats.season}: РПЛ, Первая лига, Вторая лига, Кубок России, Суперкубок, Медиалига и сборная России.`,
+      description: `Полный список турниров симулятора VRPL в сезоне ${stats.season}: РПЛ, Первая лига, Вторая лига, Кубок России, Суперкубок, Медиалига и сборная России.`,
       breadcrumbs: [
         { name: "Главная", path: "/" },
         { name: "Турниры", path: "/leagues" },
@@ -1437,7 +1437,7 @@ ${body}
       extraJsonLd: [
         {
           "@type": "ItemList",
-          name: `Турниры Вирт РПЛ (${stats.season})`,
+          name: `Турниры VRPL (${stats.season})`,
           itemListElement: stats.comps.map((c: any, i: number) => ({
             "@type": "ListItem",
             position: i + 1,
@@ -1536,7 +1536,7 @@ ${body}
               : `<p>Таблица появится после первых матчей и жеребьёвки турнира. Перейдите в <a href="/#/fixtures/${encodeURIComponent(comp.id)}">раздел расписания</a>.</p>`
           }
         </section>
-        ${renderShareBarHtml(leagueUrl, `${comp.name} (${stats.season}) — таблица и результаты в Вирт РПЛ`, escHtml)}`,
+        ${renderShareBarHtml(leagueUrl, `${comp.name} (${stats.season}) — таблица и результаты в VRPL`, escHtml)}`,
     });
     res.setHeader("Cache-Control", "public, max-age=300");
     res.status(200).send(html);
@@ -1569,7 +1569,7 @@ ${body}
       canonicalPath: "/clubs",
       robots: q ? "noindex, follow" : undefined,
       title: q ? `Поиск клубов: ${q}` : `Каталог клубов (${stats.teams.length})`,
-      description: `Все клубы симулятора Вирт РПЛ и Кубка России: составы, стадионы, главные тренеры и участие в турнирах сезона ${stats.season}.`,
+      description: `Все клубы симулятора VRPL: составы, стадионы, главные тренеры и участие в турнирах сезона ${stats.season}.`,
       breadcrumbs: [
         { name: "Главная", path: "/" },
         { name: "Клубы", path: "/clubs" },
@@ -1603,7 +1603,7 @@ ${body}
           canonicalPath: "/clubs",
           robots: "noindex, follow",
           title: "Клуб не найден",
-          description: "Клуб не найден в базе симулятора Вирт РПЛ.",
+          description: "Клуб не найден в базе симулятора VRPL.",
           breadcrumbs: [
             { name: "Главная", path: "/" },
             { name: "Клубы", path: "/clubs" },
@@ -1700,7 +1700,7 @@ ${body}
               </table></div></section>`
             : ""
         }
-        ${renderShareBarHtml(`${baseUrl}/club/${encodeURIComponent(team.id)}`, `${team.name} — профиль клуба в Вирт РПЛ и Кубке России`, escHtml)}`,
+        ${renderShareBarHtml(`${baseUrl}/club/${encodeURIComponent(team.id)}`, `${team.name} — профиль клуба в VRPL`, escHtml)}`,
     });
     res.setHeader("Cache-Control", "public, max-age=600");
     res.status(200).send(html);
@@ -1725,7 +1725,7 @@ ${body}
     const html = renderStaticPage(ctx, req, {
       canonicalPath: "/stadiums",
       title: `Каталог стадионов (${stadiums.length})`,
-      description: `Паспорта стадионов Вирт РПЛ и Кубка России: города, вместимость трибун, тип газона, крыша, категория арены и домашние клубы.`,
+      description: `Паспорта стадионов VRPL: города, вместимость трибун, тип газона, крыша, категория арены и домашние клубы.`,
       breadcrumbs: [
         { name: "Главная", path: "/" },
         { name: "Стадионы", path: "/stadiums" },
@@ -1757,7 +1757,7 @@ ${body}
           canonicalPath: "/stadiums",
           robots: "noindex, follow",
           title: "Стадион не найден",
-          description: "Арена не найдена в базе стадионов Вирт РПЛ.",
+          description: "Арена не найдена в базе стадионов VRPL.",
           breadcrumbs: [
             { name: "Главная", path: "/" },
             { name: "Стадионы", path: "/stadiums" },
@@ -1795,7 +1795,7 @@ ${body}
       bodyHtml: `
         <section class="seo-hero">
           <h1>${escHtml(stadium.name)}</h1>
-          <p>${escHtml([stadium.city, stadium.address, stadium.category].filter(Boolean).join(" · ") || "Арена симулятора Вирт РПЛ")}</p>
+          <p>${escHtml([stadium.city, stadium.address, stadium.category].filter(Boolean).join(" · ") || "Арена симулятора VRPL")}</p>
           <div class="seo-hero-actions">
             <a class="btn btn-gold" href="/#/stadium/${encodeURIComponent(stadium.id)}">Открыть паспорт в приложении</a>
             <a class="btn btn-dark-alt" href="/stadiums">Все стадионы</a>

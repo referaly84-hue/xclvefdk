@@ -1089,7 +1089,7 @@ export function registerAnalyticsWrappedRoutes(app: Express, ctx: AnalyticsWrapp
 
       const displayName = targetTeam
         ? (String(prof?.displayName || "").trim() && !/^Владелец ФК\b/.test(String(prof.displayName)) ? prof.displayName : tgRec?.displayName || targetTeam.name)
-        : String(prof?.displayName || tgRec?.displayName || resolved.displayName || (resolved.username ? `@${resolved.username}` : "Болельщик Вирт РПЛ"));
+        : String(prof?.displayName || tgRec?.displayName || resolved.displayName || (resolved.username ? `@${resolved.username}` : "Болельщик VRPL"));
       const photoUrl = String(prof?.photoUrl || tgRec?.photoUrl || "");
 
       const predStats = predsByActor.get(targetActorKey) || {
@@ -1257,7 +1257,7 @@ export function registerAnalyticsWrappedRoutes(app: Express, ctx: AnalyticsWrapp
       let archetype = {
         tag: "Хранитель трибун",
         title: "Голос живой лиги",
-        subtitle: `Ты был частью истории Вирт РПЛ в периоде «${pMeta.title}».`,
+        subtitle: `Ты был частью истории VRPL в периоде «${pMeta.title}».`,
       };
       if (predStats.won >= 5 && predAccuracy >= 55) {
         archetype = {

@@ -527,7 +527,7 @@ async function renderAdminPlatformStatsTab(host: HTMLElement, helpers: Analytics
             <input type="number" id="aw_wr_year" min="2024" max="2035" value="${Number(wCfg.year || new Date().getFullYear())}">
           </label>
           <label class="small" style="font-weight:700;display:flex;flex-direction:column;gap:5px">Подпись на обложке (необязательно)
-            <input type="text" id="aw_wr_msg" maxlength="200" placeholder="Например: Спасибо за мощный сезон в Вирт РПЛ!" value="${e(wCfg.customMessage || "")}">
+            <input type="text" id="aw_wr_msg" maxlength="200" placeholder="Например: Спасибо за мощный сезон в VRPL!" value="${e(wCfg.customMessage || "")}">
           </label>
         </div>
 
@@ -1026,7 +1026,7 @@ async function drawWrappedCardPng(data: any): Promise<Blob | null> {
 
     c.fillStyle = "rgba(220,235,226,0.78)";
     c.font = "600 24px Onest, system-ui, sans-serif";
-    c.fillText("Вирт РПЛ · Персональные итоги", 92, 1246);
+    c.fillText("VRPL · Персональные итоги", 92, 1246);
 
     return await new Promise((resolve) => cv.toBlob((blob) => resolve(blob), "image/png"));
   } catch {
@@ -1069,10 +1069,10 @@ async function renderWrappedPage(
     const pid: PeriodId = (data.config?.activePeriod || "year") as PeriodId;
     app.innerHTML = `
       <div class="wr-teaser">
-        <img src="${PERIOD_BG[pid]}" alt="Вирт РПЛ" referrerpolicy="no-referrer">
+        <img src="${PERIOD_BG[pid]}" alt="VRPL" referrerpolicy="no-referrer">
         <div class="wr-teaser-scrim"></div>
         <div class="wr-teaser-in">
-          <div style="font-size:13px;font-weight:700;color:${PERIOD_ACCENT[pid]}">Вирт РПЛ</div>
+          <div style="font-size:13px;font-weight:700;color:${PERIOD_ACCENT[pid]}">VRPL</div>
           <h1 style="font:800 28px Unbounded,sans-serif;margin:0;text-wrap:balance">${e(data.config?.periodTitle || "Итоги")} скоро откроются</h1>
           <p style="font-size:15px;line-height:1.5;color:rgba(235,245,239,0.9);margin:0">${e(data.message || "Администратор запустит выпуск в нужный момент.")}</p>
           <a href="#/" class="btn" style="background:${PERIOD_ACCENT[pid]};color:#0b1f16;text-decoration:none;margin-top:8px;min-height:44px;display:inline-flex;align-items:center">Вернуться на главную</a>
@@ -1295,7 +1295,7 @@ async function renderWrappedPage(
     label: "Финальная открытка",
     html: `
       <div class="wr-kicker">${e(data.period?.title || "Итоги")} · ${e(data.period?.dateLabel || data.year)}</div>
-      <h2 class="wr-h2">${e(club?.name || data.identity?.displayName || "Вирт РПЛ")}</h2>
+      <h2 class="wr-h2">${e(club?.name || data.identity?.displayName || "VRPL")}</h2>
       <div style="font:700 16px Onest,sans-serif;color:${accent}">${e(arch.title)}</div>
       <div class="wr-metrics">
         ${club ? `
@@ -1331,7 +1331,7 @@ async function renderWrappedPage(
 
   const buildShareText = () => {
     const lines = [
-      `Мои «${data.period?.title || "Итоги года"}» (${data.period?.dateLabel || data.year}) в Вирт РПЛ`,
+      `Мои «${data.period?.title || "Итоги года"}» (${data.period?.dateLabel || data.year}) в VRPL`,
       `Титул: ${arch.title}`,
     ];
     if (club) {
